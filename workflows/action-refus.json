@@ -22,7 +22,7 @@
       "webhookId": "1a5f79be-8a0b-4368-93f3-aa5980c86ef2",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -135,6 +135,90 @@
                 ],
                 "combinator": "and"
               }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "rightValue": "mc:"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "rightValue": "mp:"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "rightValue": "mr:"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "rightValue": "me:"
+                  }
+                ],
+                "combinator": "and"
+              }
             }
           ]
         },
@@ -168,7 +252,7 @@
       "webhookId": "3ef03685-a468-4ff1-aa1c-97f0d33f393a",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -192,7 +276,7 @@
       "webhookId": "a96cc4b9-382d-47b3-8fcb-73a062e5f483",
       "credentials": {
         "gmailOAuth2": {
-          "id": "50w7rTCDeIGzSoHz",
+          "id": "H0JABMGQ5URcA1yV",
           "name": "Gmail account"
         }
       }
@@ -252,7 +336,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -276,7 +360,7 @@
       "webhookId": "ff54a22a-0c01-4b75-86f4-7c3fc5598489",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -336,7 +420,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -360,7 +444,7 @@
       "webhookId": "81c031c6-7ef4-49cf-97a5-a5df438e3a35",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -370,7 +454,7 @@
         "workflowId": {
           "__rl": true,
           "mode": "id",
-          "value": "qzL7oAvyJ7Wf7pYM"
+          "value": "S26Uckd94hk9gWXS"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -440,7 +524,7 @@
         "workflowId": {
           "__rl": true,
           "mode": "id",
-          "value": "kbGSQo8gkI8DICOz"
+          "value": "FRdgGzZeaBM36O1S"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -491,7 +575,7 @@
       "webhookId": "4d9fee9e-14eb-4282-a65d-103d4df8768a",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -501,7 +585,7 @@
         "workflowId": {
           "__rl": true,
           "mode": "id",
-          "value": "KDEj3VY9I9yYwvxa"
+          "value": "zN5YqplXDk2UUqJ3"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -552,7 +636,178 @@
       "webhookId": "f21f6fb1-5413-4c59-811d-04634bd03bc8",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "id": "078b65ae-bfb4-4c9d-ba91-0eef8f09e6ce",
+      "name": "Answer Mal Classe",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        1056
+      ],
+      "parameters": {
+        "resource": "callback",
+        "queryId": "={{ $('Telegram Trigger').item.json.callback_query.id }}",
+        "additionalFields": {
+          "text": "Choisis le bon statut"
+        }
+      },
+      "webhookId": "cc883cfb-6a8a-4866-9898-38b6a8e73cf3",
+      "credentials": {
+        "telegramApi": {
+          "id": "rYv5UBzCSxp8Sw2L",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "id": "a1e0b8c2-3f5d-4c6e-9a7b-2d4f6e8a0b1c",
+      "name": "Ask Status",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        1056
+      ],
+      "parameters": {
+        "chatId": "911560431",
+        "text": "Quel est le bon statut ?",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🟢 Positif",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mp:' + $('Telegram Trigger').item.json.callback_query.data.slice(3) }}"
+                    }
+                  },
+                  {
+                    "text": "🔴 Refus",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mr:' + $('Telegram Trigger').item.json.callback_query.data.slice(3) }}"
+                    }
+                  },
+                  {
+                    "text": "🟡 En attente",
+                    "additionalFields": {
+                      "callback_data": "={{ 'me:' + $('Telegram Trigger').item.json.callback_query.data.slice(3) }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "webhookId": "b2f1c9d3-4a6e-4d7f-8b8c-3e5a7f9b1c2d",
+      "credentials": {
+        "telegramApi": {
+          "id": "rYv5UBzCSxp8Sw2L",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "id": "c3a2d0e4-5b7f-4e80-9c9d-4f6b8a0c2d3e",
+      "name": "Set Statut",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        1248
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "16b0IWlJ9RBPFeaQ863YyTHmm4pWztvT-SxerLX5Q5Fw"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "candidatures"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Email ID"
+          ],
+          "value": {
+            "Email ID": "={{ $('Telegram Trigger').item.json.callback_query.data.slice(3) }}",
+            "Statut": "={{ ({mp:'POSITIF',mr:'REFUS',me:'EN_ATTENTE'})[$('Telegram Trigger').item.json.callback_query.data.slice(0,2)] }}",
+            "Confiance IA": 1
+          },
+          "schema": [
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Statut",
+              "displayName": "Statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Confiance IA",
+              "displayName": "Confiance IA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "7coeHyXFqdITmO6L",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "6983f5a8-9aaa-44b1-aae4-9c10b36d8235",
+      "name": "Answer Corrige",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        1248
+      ],
+      "parameters": {
+        "resource": "callback",
+        "queryId": "={{ $('Telegram Trigger').item.json.callback_query.id }}",
+        "additionalFields": {
+          "text": "Statut corrigé ✅"
+        }
+      },
+      "webhookId": "4a053891-6435-4b31-beda-fd7ada0f84c0",
+      "credentials": {
+        "telegramApi": {
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -593,6 +848,34 @@
         [
           {
             "node": "Answer Cancel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Answer Mal Classe",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Statut",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Statut",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Statut",
             "type": "main",
             "index": 0
           }
@@ -682,6 +965,28 @@
           }
         ]
       ]
+    },
+    "Answer Mal Classe": {
+      "main": [
+        [
+          {
+            "node": "Ask Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Statut": {
+      "main": [
+        [
+          {
+            "node": "Answer Corrige",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -689,7 +994,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": true,
-    "errorWorkflow": "f2lmqnkpVmhX3yHc"
+    "errorWorkflow": "GnqYXG3I3elzjM6s"
   },
   "versionId": "e40ba5fa-1905-413a-a8ef-c289cd6f2d2d",
   "meta": {
@@ -698,6 +1003,6 @@
     "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
   },
   "nodeGroups": [],
-  "id": "eAfCLwf3rbHd7dvC",
+  "id": "1M82F5aHzOkOdkF3",
   "tags": []
 }

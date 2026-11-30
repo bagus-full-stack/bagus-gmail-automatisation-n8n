@@ -31,7 +31,7 @@
       "webhookId": "b0b18db0-a8ab-436e-aa44-586057fa3d9d",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -119,7 +119,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -163,6 +163,6 @@
     "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
   },
   "nodeGroups": [],
-  "id": "f2lmqnkpVmhX3yHc",
+  "id": "GnqYXG3I3elzjM6s",
   "tags": []
 }

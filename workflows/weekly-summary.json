@@ -8,15 +8,15 @@
             {
               "field": "weeks",
               "triggerAtDay": [
-                1
+                0
               ],
-              "triggerAtHour": 8
+              "triggerAtHour": 18
             }
           ]
         }
       },
       "id": "b036358a-4b2f-479d-8860-c09ff94aea01",
-      "name": "Lundi 8h",
+      "name": "Dimanche 18h",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
       "position": [
@@ -49,7 +49,7 @@
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -86,7 +86,7 @@
       "webhookId": "75ce1ebd-f3a6-4bc8-8f2d-34a73067f872",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -125,7 +125,7 @@
         "workflowId": {
           "__rl": true,
           "mode": "id",
-          "value": "j16t7tDOABOITzu9"
+          "value": "WQYLdclc3Rk6jLMQ"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -200,17 +200,6 @@
   ],
   "pinData": {},
   "connections": {
-    "Lundi 8h": {
-      "main": [
-        [
-          {
-            "node": "Get Candidatures",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Get Candidatures": {
       "main": [
         [
@@ -254,6 +243,17 @@
           }
         ]
       ]
+    },
+    "Dimanche 18h": {
+      "main": [
+        [
+          {
+            "node": "Get Candidatures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -261,7 +261,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": true,
-    "errorWorkflow": "f2lmqnkpVmhX3yHc",
+    "errorWorkflow": "GnqYXG3I3elzjM6s",
     "timezone": "Europe/Paris"
   },
   "versionId": "c3a0a648-c913-4836-aab5-582a0b6639ce",
@@ -271,6 +271,6 @@
     "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
   },
   "nodeGroups": [],
-  "id": "fiaMp6Bx4PzVbUjL",
+  "id": "iG56sejgOBJDAtsR",
   "tags": []
 }

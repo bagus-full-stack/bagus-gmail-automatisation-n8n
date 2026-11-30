@@ -28,7 +28,7 @@
       ],
       "credentials": {
         "gmailOAuth2": {
-          "id": "50w7rTCDeIGzSoHz",
+          "id": "H0JABMGQ5URcA1yV",
           "name": "Gmail account"
         }
       }
@@ -92,7 +92,7 @@
         "workflowId": {
           "__rl": true,
           "mode": "id",
-          "value": "FLzn3DwiHfNaYWXe"
+          "value": "nY2JN96tD8TKrA5c"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -169,7 +169,7 @@
         "workflowId": {
           "__rl": true,
           "mode": "id",
-          "value": "vMQ1AIGU0jOLN66U"
+          "value": "Ft7q7MCuQuppdqkK"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -410,7 +410,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": true,
-    "errorWorkflow": "f2lmqnkpVmhX3yHc"
+    "errorWorkflow": "GnqYXG3I3elzjM6s"
   },
   "versionId": "c9387e7f-a175-489c-929c-85ef17392768",
   "meta": {
@@ -419,6 +419,6 @@
     "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
   },
   "nodeGroups": [],
-  "id": "FNklezQsmDoGOqg6",
+  "id": "5z3J38Fc8t7fep1V",
   "tags": []
 }

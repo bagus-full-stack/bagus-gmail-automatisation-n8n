@@ -77,7 +77,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -166,7 +166,7 @@
       "webhookId": "7f6b9180-f618-455d-9eed-75830a6296ba",
       "credentials": {
         "gmailOAuth2": {
-          "id": "50w7rTCDeIGzSoHz",
+          "id": "H0JABMGQ5URcA1yV",
           "name": "Gmail account"
         }
       },
@@ -261,7 +261,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -286,7 +286,7 @@
       "webhookId": "de3ba003-d1af-4768-98c9-977cfb3b0a33",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -396,6 +396,6 @@
     "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
   },
   "nodeGroups": [],
-  "id": "KDEj3VY9I9yYwvxa",
+  "id": "zN5YqplXDk2UUqJ3",
   "tags": []
 }

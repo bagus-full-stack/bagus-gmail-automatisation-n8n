@@ -44,7 +44,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -139,7 +139,7 @@
       "webhookId": "d36ba884-1dab-42c7-bf4d-4bc09698a859",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -199,7 +199,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -257,7 +257,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": true,
-    "errorWorkflow": "f2lmqnkpVmhX3yHc",
+    "errorWorkflow": "GnqYXG3I3elzjM6s",
     "timezone": "Europe/Paris"
   },
   "versionId": "250ee84a-33f7-4ace-9ef0-fb146aa2f2b4",
@@ -267,6 +267,6 @@
     "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
   },
   "nodeGroups": [],
-  "id": "0HOgeQK8LDNI8Agt",
+  "id": "tsyG4cc99j8VHeoo",
   "tags": []
 }

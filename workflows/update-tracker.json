@@ -246,7 +246,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -255,7 +255,7 @@
       "parameters": {
         "chatId": "911560431",
         "text": "={{ ({POSITIF:\"🟢 POSITIF\",REFUS:\"🔴 REFUS\",EN_ATTENTE:\"🟡 EN ATTENTE\"})[$('Appel depuis un workflow').item.json.statut] }} — {{ String($('Appel depuis un workflow').item.json.entreprise || \"Entreprise inconnue\").replace(/([_*`\\[])/g, '\\\\$1') }}\nPoste : {{ String($('Appel depuis un workflow').item.json.poste || \"?\").replace(/([_*`\\[])/g, '\\\\$1') }}\nPriorité : {{ $('Appel depuis un workflow').item.json.priorite }}/10\n{{ $('Appel depuis un workflow').item.json.prochaine_etape ? \"Prochaine étape : \" + String($('Appel depuis un workflow').item.json.prochaine_etape).replace(/([_*`\\[])/g, '\\\\$1') : \"\" }}\nContact : {{ String($('Appel depuis un workflow').item.json.contact_rh || \"-\").replace(/([_*`\\[])/g, '\\\\$1') }}\n{{ $('Appel depuis un workflow').item.json.review_manuel ? \"⚠️ Classification incertaine, à vérifier\" : \"\" }}",
-        "replyMarkup": "={{ $('Appel depuis un workflow').item.json.statut === 'REFUS' ? 'inlineKeyboard' : 'none' }}",
+        "replyMarkup": "inlineKeyboard",
         "forceReply": {},
         "inlineKeyboard": {
           "rows": [
@@ -282,6 +282,18 @@
                   }
                 ]
               }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🔄 Mal classé",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mc:' + $('Appel depuis un workflow').item.json.emailId }}"
+                    }
+                  }
+                ]
+              }
             }
           ]
         },
@@ -302,7 +314,7 @@
       "webhookId": "533653e1-b34a-44f4-a4a2-4b4c87d4a25c",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -390,7 +402,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -478,8 +490,81 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Appel depuis un workflow').item.json.statut }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "REFUS"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c46e4ba2-b882-45f4-9b95-e6af48134645",
+      "name": "Is Refus?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "911560431",
+        "text": "={{ ({POSITIF:\"🟢 POSITIF\",REFUS:\"🔴 REFUS\",EN_ATTENTE:\"🟡 EN ATTENTE\"})[$('Appel depuis un workflow').item.json.statut] }} — {{ String($('Appel depuis un workflow').item.json.entreprise || \"Entreprise inconnue\").replace(/([_*`\\[])/g, '\\\\$1') }}\nPoste : {{ String($('Appel depuis un workflow').item.json.poste || \"?\").replace(/([_*`\\[])/g, '\\\\$1') }}\nPriorité : {{ $('Appel depuis un workflow').item.json.priorite }}/10\n{{ $('Appel depuis un workflow').item.json.prochaine_etape ? \"Prochaine étape : \" + String($('Appel depuis un workflow').item.json.prochaine_etape).replace(/([_*`\\[])/g, '\\\\$1') : \"\" }}\nContact : {{ String($('Appel depuis un workflow').item.json.contact_rh || \"-\").replace(/([_*`\\[])/g, '\\\\$1') }}\n{{ $('Appel depuis un workflow').item.json.review_manuel ? \"⚠️ Classification incertaine, à vérifier\" : \"\" }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🔄 Mal classé",
+                    "additionalFields": {
+                      "callback_data": "={{ 'mc:' + $('Appel depuis un workflow').item.json.emailId }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "f6c1e9bd-1993-4951-8276-23bbbf60f707",
+      "name": "Notify Telegram Autre",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        192
+      ],
+      "webhookId": "6ff1f86c-1217-4e2b-a974-5e8ff706722c",
+      "credentials": {
+        "telegramApi": {
+          "id": "rYv5UBzCSxp8Sw2L",
+          "name": "Telegram account"
         }
       }
     }
@@ -519,7 +604,7 @@
       "main": [
         [
           {
-            "node": "Notify Telegram",
+            "node": "Is Refus?",
             "type": "main",
             "index": 0
           }
@@ -527,6 +612,35 @@
       ]
     },
     "Notify Telegram": {
+      "main": [
+        [
+          {
+            "node": "Log Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Refus?": {
+      "main": [
+        [
+          {
+            "node": "Notify Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Telegram Autre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Telegram Autre": {
       "main": [
         [
           {
@@ -551,6 +665,6 @@
     "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
   },
   "nodeGroups": [],
-  "id": "vMQ1AIGU0jOLN66U",
+  "id": "Ft7q7MCuQuppdqkK",
   "tags": []
 }

@@ -79,14 +79,14 @@
       "alwaysOutputData": true,
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
     },
     {
       "parameters": {
-        "jsCode": "// Why Code: tri, nettoyage anti-injection et mise en tableau compact de toutes les lignes.\nconst q = String($('Appel depuis un workflow').first().json.text || '').slice(0, 500);\nconst rows = $input.all().map(function (i) { return i.json; }).filter(function (r) { return r.Statut; });\nrows.sort(function (a, b) { return String(b.Date).localeCompare(String(a.Date)); });\nfunction clean(v) { return String(v == null ? '' : v).replace(/[\\r\\n|<>]+/g, ' ').slice(0, 60); }\nconst table = rows.slice(0, 200).map(function (r) {\n  return [clean(r.Entreprise), clean(r.Poste), r.Statut, String(r.Date).slice(0, 10), clean(r.Action), r['Priorité'], clean(r['Contact RH']), clean(r['Prochaine étape'])].join(' | ');\n}).join('\\n');\nreturn [{ json: { question: q, today: DateTime.now().toFormat('yyyy-MM-dd (cccc)'), table: table || '(aucune candidature)' } }];"
+        "jsCode": "// Why Code: tri, nettoyage anti-injection et mise en tableau compact de toutes les lignes.\nconst q = String($('Appel depuis un workflow').first().json.text || '').slice(0, 500);\nconst rows = $input.all().map(function (i) { return i.json; }).filter(function (r) { return r.Statut; });\nrows.sort(function (a, b) { return String(b.Date).localeCompare(String(a.Date)); });\nfunction clean(v) { return String(v == null ? '' : v).replace(/[\\r\\n|<>]+/g, ' ').slice(0, 60); }\n// Tous les POSITIF sont gardés, les autres statuts remplissent jusqu'à 200 lignes (les plus récents d'abord).\nconst isPos = function (r) { return r.Statut === 'POSITIF'; };\nconst pos = rows.filter(isPos);\nconst rest = rows.filter(function (r) { return !isPos(r); }).slice(0, Math.max(0, 200 - pos.length));\nconst kept = pos.concat(rest).sort(function (a, b) { return String(b.Date).localeCompare(String(a.Date)); });\nconst table = kept.map(function (r) {\n  return [clean(r.Entreprise), clean(r.Poste), r.Statut, String(r.Date).slice(0, 10), clean(r.Action), r['Priorité'], clean(r['Contact RH']), clean(r['Prochaine étape'])].join(' | ');\n}).join('\\n');\nreturn [{ json: { question: q, today: DateTime.now().toFormat('yyyy-MM-dd (cccc)'), table: table || '(aucune candidature)' } }];"
       },
       "id": "e7095460-56e3-4414-8224-c1ddc3b45265",
       "name": "Build Context",
@@ -184,7 +184,7 @@
       "webhookId": "e554bca5-b292-4ed5-a0df-611d3b2766cc",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -208,7 +208,7 @@
       "webhookId": "6eb701dd-a796-483d-b7a4-5e8820aa51f8",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -247,7 +247,7 @@
         "workflowId": {
           "__rl": true,
           "mode": "id",
-          "value": "j16t7tDOABOITzu9"
+          "value": "WQYLdclc3Rk6jLMQ"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -431,6 +431,6 @@
     "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
   },
   "nodeGroups": [],
-  "id": "kbGSQo8gkI8DICOz",
+  "id": "FRdgGzZeaBM36O1S",
   "tags": []
 }

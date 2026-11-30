@@ -52,7 +52,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -75,7 +75,7 @@
       "webhookId": "8f28ffc2-05b7-4ab3-bb98-71bc32ee7f40",
       "credentials": {
         "gmailOAuth2": {
-          "id": "50w7rTCDeIGzSoHz",
+          "id": "H0JABMGQ5URcA1yV",
           "name": "Gmail account"
         }
       }
@@ -101,7 +101,7 @@
       "webhookId": "e920fcdc-db38-4923-90f3-f7c654664dd3",
       "credentials": {
         "gmailOAuth2": {
-          "id": "50w7rTCDeIGzSoHz",
+          "id": "H0JABMGQ5URcA1yV",
           "name": "Gmail account"
         }
       }
@@ -125,7 +125,7 @@
       "webhookId": "3abb78d7-8ee9-4741-8f34-61efa4f14080",
       "credentials": {
         "telegramApi": {
-          "id": "W4lkGP4hs8fVSo6K",
+          "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
       }
@@ -185,7 +185,7 @@
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "apQDheJMuIeVyriX",
+          "id": "7coeHyXFqdITmO6L",
           "name": "Google Sheets account"
         }
       }
@@ -224,7 +224,7 @@
         "workflowId": {
           "__rl": true,
           "mode": "id",
-          "value": "j16t7tDOABOITzu9"
+          "value": "WQYLdclc3Rk6jLMQ"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -390,6 +390,6 @@
     "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
   },
   "nodeGroups": [],
-  "id": "qzL7oAvyJ7Wf7pYM",
+  "id": "S26Uckd94hk9gWXS",
   "tags": []
 }

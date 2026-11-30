@@ -78,7 +78,7 @@
       "waitBetweenTries": 5000,
       "credentials": {
         "googlePalmApi": {
-          "id": "DOFHdxVUiUYvMUWe",
+          "id": "SiQBloKTVDL935dF",
           "name": "Google Gemini(PaLM) Api account"
         }
       },
@@ -124,7 +124,7 @@
       "waitBetweenTries": 5000,
       "credentials": {
         "googlePalmApi": {
-          "id": "DOFHdxVUiUYvMUWe",
+          "id": "SiQBloKTVDL935dF",
           "name": "Google Gemini(PaLM) Api account"
         }
       },
@@ -169,7 +169,7 @@
       "waitBetweenTries": 5000,
       "credentials": {
         "googlePalmApi": {
-          "id": "DOFHdxVUiUYvMUWe",
+          "id": "SiQBloKTVDL935dF",
           "name": "Google Gemini(PaLM) Api account"
         }
       },
@@ -215,7 +215,7 @@
       "waitBetweenTries": 5000,
       "credentials": {
         "googlePalmApi": {
-          "id": "DOFHdxVUiUYvMUWe",
+          "id": "SiQBloKTVDL935dF",
           "name": "Google Gemini(PaLM) Api account"
         }
       },
@@ -261,7 +261,7 @@
       "waitBetweenTries": 5000,
       "credentials": {
         "googlePalmApi": {
-          "id": "DOFHdxVUiUYvMUWe",
+          "id": "SiQBloKTVDL935dF",
           "name": "Google Gemini(PaLM) Api account"
         }
       }

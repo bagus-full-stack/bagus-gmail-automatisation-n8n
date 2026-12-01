@@ -90,7 +90,7 @@
             },
             {
               "id": "age",
-              "leftValue": "={{ DateTime.fromISO($json.Date).isValid && DateTime.fromISO($json.Date) < $now.minus({ days: 7 }) }}",
+              "leftValue": "={{ DateTime.fromISO($json.Date).isValid && DateTime.fromISO($json.Date) < $now.minus({ days: 7 }) && DateTime.fromISO($json.Date) >= $now.minus({ days: 30 }) }}",
               "operator": {
                 "type": "boolean",
                 "operation": "true",

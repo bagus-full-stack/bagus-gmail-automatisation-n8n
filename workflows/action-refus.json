@@ -11,13 +11,13 @@
           "chatIds": "911560431"
         }
       },
-      "id": "5352ad37-c81e-4bc4-82ec-e043faca3084",
+      "id": "e67b036f-6845-485d-aa57-8aaf20e26af9",
       "name": "Telegram Trigger",
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.5,
       "position": [
         0,
-        192
+        512
       ],
       "webhookId": "1a5f79be-8a0b-4368-93f3-aa5980c86ef2",
       "credentials": {
@@ -224,13 +224,13 @@
         },
         "options": {}
       },
-      "id": "a9f43795-c343-494d-908e-9f1870495786",
+      "id": "17f97b5a-0d86-49aa-9ca0-52e8707ecdd2",
       "name": "Route Action",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
         224,
-        176
+        496
       ]
     },
     {
@@ -241,13 +241,13 @@
           "text": "Création du brouillon… 📝"
         }
       },
-      "id": "fb274afd-b65f-4eb6-b3fc-d79c01cfb05d",
+      "id": "3b87dd99-404b-40d2-aeee-3e7cc02d963d",
       "name": "Answer Feedback",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
         448,
-        0
+        320
       ],
       "webhookId": "3ef03685-a468-4ff1-aa1c-97f0d33f393a",
       "credentials": {
@@ -265,13 +265,13 @@
           "INBOX"
         ]
       },
-      "id": "35c20fd8-4f9e-4bfe-82e0-09a5537f1fc3",
+      "id": "39e6cec2-812e-47c1-993a-ef9e67b80aed",
       "name": "Archive Gmail",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
         448,
-        192
+        512
       ],
       "webhookId": "a96cc4b9-382d-47b3-8fcb-73a062e5f483",
       "credentials": {
@@ -326,13 +326,13 @@
         },
         "options": {}
       },
-      "id": "98d74138-62bd-426f-aa53-6e24ceaeff54",
+      "id": "52b1f8e1-fe7a-4828-b818-ce92629b73e8",
       "name": "Set Action Archive",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
         672,
-        192
+        512
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -349,13 +349,13 @@
           "text": "Archivé ✅"
         }
       },
-      "id": "438023d6-a4b2-4f78-be8d-88d12411242d",
+      "id": "e7edda95-5d6c-47a8-a9fa-0eb5ac7c62bb",
       "name": "Answer Archive",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
         896,
-        192
+        512
       ],
       "webhookId": "ff54a22a-0c01-4b75-86f4-7c3fc5598489",
       "credentials": {
@@ -410,13 +410,13 @@
         },
         "options": {}
       },
-      "id": "1c6cad8a-e706-4aa8-ba19-ec87c9fb239b",
+      "id": "afa96faa-e9f5-47c7-9120-9648d7b83b27",
       "name": "Set Action Ignore",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
         448,
-        384
+        704
       ],
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -433,13 +433,13 @@
           "text": "Ignoré"
         }
       },
-      "id": "200b8724-e44b-4679-bbb4-21d26ffbeef6",
+      "id": "f57d2a71-2639-498e-babb-4ceea6062939",
       "name": "Answer Ignore",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
         672,
-        384
+        704
       ],
       "webhookId": "81c031c6-7ef4-49cf-97a5-a5df438e3a35",
       "credentials": {
@@ -453,8 +453,9 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "S26Uckd94hk9gWXS",
           "mode": "id",
-          "value": "S26Uckd94hk9gWXS"
+          "cachedResultUrl": "/workflow/S26Uckd94hk9gWXS"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -477,13 +478,13 @@
         "mode": "each",
         "options": {}
       },
-      "id": "c26a022a-a93f-42ce-beca-fa8d554edb94",
+      "id": "8861d36a-7a9c-4b82-a00d-c1159b282134",
       "name": "Call send-feedback-request",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
         448,
-        -128
+        192
       ]
     },
     {
@@ -510,21 +511,22 @@
         },
         "options": {}
       },
-      "id": "f7e32d62-9986-45b1-8a67-1fa617b7d983",
+      "id": "a6d57c59-01b3-4996-8a96-4b3c679e5d74",
       "name": "Is Button?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         224,
-        0
+        320
       ]
     },
     {
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "FRdgGzZeaBM36O1S",
           "mode": "id",
-          "value": "FRdgGzZeaBM36O1S"
+          "cachedResultUrl": "/workflow/FRdgGzZeaBM36O1S"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -547,13 +549,13 @@
         "mode": "each",
         "options": {}
       },
-      "id": "9758a6b4-f5ce-4e6f-8b3b-be3e0eedff1f",
+      "id": "39bca562-d1ff-4c4e-ad1f-e26d1a09cc8c",
       "name": "Call chat-telegram",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
         448,
-        -320
+        0
       ]
     },
     {
@@ -564,13 +566,13 @@
           "text": "Archivage en cours… 📥"
         }
       },
-      "id": "9793c237-1aba-4cfa-a892-0a46e56edfaf",
+      "id": "f2c0aeb2-a5c3-48fe-9ccb-6735ceefb23e",
       "name": "Answer Batch",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        448,
-        432
+        576,
+        640
       ],
       "webhookId": "4d9fee9e-14eb-4282-a65d-103d4df8768a",
       "credentials": {
@@ -584,8 +586,9 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "zN5YqplXDk2UUqJ3",
           "mode": "id",
-          "value": "zN5YqplXDk2UUqJ3"
+          "cachedResultUrl": "/workflow/zN5YqplXDk2UUqJ3"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -608,13 +611,13 @@
         "mode": "each",
         "options": {}
       },
-      "id": "16485489-efcf-4848-9330-daa5ceb38f31",
+      "id": "43a2474f-f00e-4880-b998-7d0665d84010",
       "name": "Call archive-refus-date",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
         672,
-        432
+        752
       ]
     },
     {
@@ -625,13 +628,13 @@
           "text": "Annulé"
         }
       },
-      "id": "4ae4e83d-5f28-46a7-9f51-80c6072fa221",
+      "id": "120e871f-f48b-46fc-ab71-fa556955dfcb",
       "name": "Answer Cancel",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
         448,
-        560
+        880
       ],
       "webhookId": "f21f6fb1-5413-4c59-811d-04634bd03bc8",
       "credentials": {
@@ -657,16 +660,16 @@
           "text": "Choisis le bon statut"
         }
       },
-      "webhookId": "cc883cfb-6a8a-4866-9898-38b6a8e73cf3",
       "credentials": {
         "telegramApi": {
           "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
-      }
+      },
+      "webhookId": "cc883cfb-6a8a-4866-9898-38b6a8e73cf3"
     },
     {
-      "id": "a1e0b8c2-3f5d-4c6e-9a7b-2d4f6e8a0b1c",
+      "id": "f870745f-7195-4996-97ed-c21012f10964",
       "name": "Ask Status",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -710,16 +713,16 @@
           "appendAttribution": false
         }
       },
-      "webhookId": "b2f1c9d3-4a6e-4d7f-8b8c-3e5a7f9b1c2d",
       "credentials": {
         "telegramApi": {
           "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
-      }
+      },
+      "webhookId": "9e31c66c-77c2-4ae2-a939-217e46f249b8"
     },
     {
-      "id": "c3a2d0e4-5b7f-4e80-9c9d-4f6b8a0c2d3e",
+      "id": "1b623b9f-0fac-4abd-b651-6f6ca078e6bc",
       "name": "Set Statut",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -804,13 +807,13 @@
           "text": "Statut corrigé ✅"
         }
       },
-      "webhookId": "4a053891-6435-4b31-beda-fd7ada0f84c0",
       "credentials": {
         "telegramApi": {
           "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
-      }
+      },
+      "webhookId": "4a053891-6435-4b31-beda-fd7ada0f84c0"
     }
   ],
   "pinData": {},
@@ -993,16 +996,17 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": true,
     "errorWorkflow": "GnqYXG3I3elzjM6s"
   },
-  "versionId": "e40ba5fa-1905-413a-a8ef-c289cd6f2d2d",
+  "versionId": "0ec1132e-49b6-40d6-9882-da133cdfe41a",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "aiBuilderAssisted": true,
-    "builderVariant": "mcp",
-    "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
+    "builderVariant": "mcp"
   },
-  "nodeGroups": [],
   "id": "1M82F5aHzOkOdkF3",
   "tags": []
 }

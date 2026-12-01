@@ -50,7 +50,7 @@
           ]
         }
       },
-      "id": "c3e8d152-5583-427a-b915-43d273bd4ffc",
+      "id": "013cb6be-7678-46a7-94e1-76297bdcfb71",
       "name": "Appel depuis un workflow",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.3,
@@ -82,7 +82,7 @@
         },
         "options": {}
       },
-      "id": "e6741a44-ff20-483e-9a59-9069147ee6b3",
+      "id": "444a4945-20ca-4b08-b3be-3d5116126dbe",
       "name": "In Scope?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -236,7 +236,7 @@
         },
         "options": {}
       },
-      "id": "47618136-576a-4518-b75b-5ae87bfb5791",
+      "id": "348cb175-1cb9-483b-96a9-4dc78db963e8",
       "name": "Upsert Candidature",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -303,7 +303,7 @@
           "appendAttribution": false
         }
       },
-      "id": "2ba98664-8111-4d40-9dd7-c86b84bf5f00",
+      "id": "acf37dfe-3150-4764-82e0-ab3ddf29d02e",
       "name": "Notify Telegram",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -392,7 +392,7 @@
         },
         "options": {}
       },
-      "id": "699399a8-599e-4207-ade4-f5735cf9e8d4",
+      "id": "c4a651d1-69e4-4b3a-a2f0-99068daffc44",
       "name": "Log Success",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -480,7 +480,7 @@
         },
         "options": {}
       },
-      "id": "57762b16-dc18-46cd-a70e-5de5a317ce27",
+      "id": "4bd2f9df-b483-4053-904a-3d900ad28e84",
       "name": "Log Hors Scope",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -496,6 +496,14 @@
       }
     },
     {
+      "id": "c46e4ba2-b882-45f4-9b95-e6af48134645",
+      "name": "Is Refus?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -517,17 +525,17 @@
           "combinator": "and"
         },
         "options": {}
-      },
-      "id": "c46e4ba2-b882-45f4-9b95-e6af48134645",
-      "name": "Is Refus?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        560,
-        0
-      ]
+      }
     },
     {
+      "id": "f6c1e9bd-1993-4951-8276-23bbbf60f707",
+      "name": "Notify Telegram Autre",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        192
+      ],
       "parameters": {
         "chatId": "911560431",
         "text": "={{ ({POSITIF:\"🟢 POSITIF\",REFUS:\"🔴 REFUS\",EN_ATTENTE:\"🟡 EN ATTENTE\"})[$('Appel depuis un workflow').item.json.statut] }} — {{ String($('Appel depuis un workflow').item.json.entreprise || \"Entreprise inconnue\").replace(/([_*`\\[])/g, '\\\\$1') }}\nPoste : {{ String($('Appel depuis un workflow').item.json.poste || \"?\").replace(/([_*`\\[])/g, '\\\\$1') }}\nPriorité : {{ $('Appel depuis un workflow').item.json.priorite }}/10\n{{ $('Appel depuis un workflow').item.json.prochaine_etape ? \"Prochaine étape : \" + String($('Appel depuis un workflow').item.json.prochaine_etape).replace(/([_*`\\[])/g, '\\\\$1') : \"\" }}\nContact : {{ String($('Appel depuis un workflow').item.json.contact_rh || \"-\").replace(/([_*`\\[])/g, '\\\\$1') }}\n{{ $('Appel depuis un workflow').item.json.review_manuel ? \"⚠️ Classification incertaine, à vérifier\" : \"\" }}",
@@ -552,21 +560,13 @@
           "appendAttribution": false
         }
       },
-      "id": "f6c1e9bd-1993-4951-8276-23bbbf60f707",
-      "name": "Notify Telegram Autre",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        672,
-        192
-      ],
-      "webhookId": "6ff1f86c-1217-4e2b-a974-5e8ff706722c",
       "credentials": {
         "telegramApi": {
           "id": "rYv5UBzCSxp8Sw2L",
           "name": "Telegram account"
         }
-      }
+      },
+      "webhookId": "6ff1f86c-1217-4e2b-a974-5e8ff706722c"
     }
   ],
   "pinData": {},
@@ -600,22 +600,22 @@
         ]
       ]
     },
-    "Upsert Candidature": {
+    "Notify Telegram": {
       "main": [
         [
           {
-            "node": "Is Refus?",
+            "node": "Log Success",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Notify Telegram": {
+    "Upsert Candidature": {
       "main": [
         [
           {
-            "node": "Log Success",
+            "node": "Is Refus?",
             "type": "main",
             "index": 0
           }
@@ -656,15 +656,16 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": true
   },
-  "versionId": "6cfc6602-a086-452f-99d6-b7796c873830",
+  "versionId": "bcd232c7-6787-48d7-97d1-9551b3c21cfb",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "aiBuilderAssisted": true,
-    "builderVariant": "mcp",
-    "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
+    "builderVariant": "mcp"
   },
-  "nodeGroups": [],
   "id": "Ft7q7MCuQuppdqkK",
   "tags": []
 }

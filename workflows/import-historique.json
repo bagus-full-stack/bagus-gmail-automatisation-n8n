@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {},
-      "id": "b2079476-3daa-4570-8374-71f3a26a64c8",
+      "id": "27c5d59f-8c43-41b6-9036-c6d2ad74c5e0",
       "name": "Lancer import historique",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -26,7 +26,7 @@
         },
         "options": {}
       },
-      "id": "e7c62d57-d990-43c6-9faf-02307ae7bbf2",
+      "id": "8ac02c23-8700-4d57-a360-be07af7f99cc",
       "name": "Get Existing",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -56,7 +56,7 @@
         },
         "options": {}
       },
-      "id": "98bc2d21-5d28-49f1-9123-dc2638b0ac6a",
+      "id": "795e9b3a-71e1-4759-ae7f-16ad7c267605",
       "name": "Get Emails",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
@@ -118,7 +118,7 @@
           "ignoreCase": true
         }
       },
-      "id": "1d53d25c-87d6-4d11-b773-0a8af647f5b8",
+      "id": "16466612-b3d5-47e5-b51d-54bfbed3402b",
       "name": "Recruitment Emails Only",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
@@ -152,7 +152,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "3feb7017-a14a-4b34-a7bf-cd559073c84d",
+      "id": "443268d2-b1ec-4a83-852e-4df365b9a0bc",
       "name": "Not Already Tracked",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
@@ -165,8 +165,9 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "nY2JN96tD8TKrA5c",
           "mode": "id",
-          "value": "nY2JN96tD8TKrA5c"
+          "cachedResultUrl": "/workflow/nY2JN96tD8TKrA5c"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -229,7 +230,7 @@
         "mode": "each",
         "options": {}
       },
-      "id": "f067ef7c-5c1c-421b-aad8-46a012f16623",
+      "id": "35cb0420-52dc-4539-b775-a4ba62289a8b",
       "name": "Call email-classifier",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
@@ -262,7 +263,7 @@
         },
         "options": {}
       },
-      "id": "8086be09-4abb-4030-833a-1cc872d809a7",
+      "id": "5064e2a0-738b-428b-ab2a-ebdbcdafda2d",
       "name": "Keep In Scope",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
@@ -416,7 +417,7 @@
         },
         "options": {}
       },
-      "id": "e35a828d-4b21-44e4-92a3-489da6985412",
+      "id": "4de8e66a-afce-4067-ba41-6b9f4f0c4b5e",
       "name": "Upsert Candidature",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -458,13 +459,13 @@
           "ignoreCase": true
         }
       },
-      "id": "b320ecb0-ced7-4988-9f70-ea7365f4dcca",
+      "id": "0437be17-eea1-4eb8-9694-d3a0af0793fa",
       "name": "Not Job Alerts",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
       "position": [
-        912,
-        304
+        832,
+        -240
       ]
     }
   ],
@@ -565,13 +566,10 @@
     "binaryMode": "separate",
     "availableInMCP": true
   },
-  "versionId": "d4ac77e6-55ca-4474-b90f-f33987433be7",
+  "versionId": "1f6a8f6d-0066-45e1-8186-fe09a11f30c7",
   "meta": {
-    "aiBuilderAssisted": true,
-    "builderVariant": "mcp",
-    "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
+    "templateCredsSetupCompleted": true
   },
-  "nodeGroups": [],
   "id": "AKU6RbjUSdPmRWOI",
   "tags": []
 }

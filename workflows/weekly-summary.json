@@ -15,7 +15,7 @@
           ]
         }
       },
-      "id": "b036358a-4b2f-479d-8860-c09ff94aea01",
+      "id": "8a7e1e3a-22b9-4990-9136-14d2844a223c",
       "name": "Dimanche 18h",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
@@ -38,7 +38,7 @@
         },
         "options": {}
       },
-      "id": "aeb54cb9-7c55-4a8b-8b4e-55c5ddeb6fb1",
+      "id": "da3588a3-d54c-4596-a70e-41b17fe1f192",
       "name": "Get Candidatures",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -58,7 +58,7 @@
       "parameters": {
         "jsCode": "// Why Code: agrégation + calcul de dates sur toutes les lignes, aucun nœud natif unique ne le fait.\nconst rows = $input.all().map(function (i) { return i.json; }).filter(function (r) { return r.Statut; });\nconst now = DateTime.now();\nconst weekAgo = now.minus({ days: 7 });\nconst monthAgo = now.minus({ days: 30 });\nfunction when(r) { return DateTime.fromISO(String(r.Date || '')); }\nconst recent = rows.filter(function (r) { return when(r).isValid && when(r) >= weekAgo; });\nconst positifs = recent.filter(function (r) { return r.Statut === 'POSITIF'; });\nconst refus = recent.filter(function (r) { return r.Statut === 'REFUS'; });\n// Une ligne EN_ATTENTE est close si un REFUS/POSITIF plus récent existe pour la même entreprise (et le même poste si les deux sont renseignés).\nfunction superseded(r) {\n  return rows.some(function (o) {\n    return o.Entreprise === r.Entreprise && ['REFUS', 'POSITIF'].indexOf(o.Statut) >= 0 && (!o.Poste || !r.Poste || o.Poste === r.Poste) && when(o).isValid && when(o) >= when(r);\n  });\n}\nconst relances = rows.filter(function (r) { return r.Statut === 'EN_ATTENTE' && when(r).isValid && when(r) < weekAgo && when(r) >= monthAgo && r.Relance !== 'OUI' && !superseded(r); });\nconst actives = rows.filter(function (r) { return r.Statut !== 'REFUS' && !(r.Statut === 'EN_ATTENTE' && superseded(r)); });\nfunction line(r, extra) { return '- ' + (r.Entreprise || 'Entreprise inconnue') + ' (' + (r.Poste || '?') + ')' + extra; }\nreturn [{ json: {\n  semaine: weekAgo.toFormat('dd/MM') + ' au ' + now.toFormat('dd/MM'),\n  nb_positifs: positifs.length,\n  nb_refus: refus.length,\n  nb_relances: relances.length,\n  total_actives: actives.length,\n  detail_positifs: positifs.map(function (r) { return line(r, r['Prochaine étape'] ? ' : ' + r['Prochaine étape'] : ''); }).join('\\n') || 'Aucun',\n  detail_relances: relances.map(function (r) { return line(r, ' depuis le ' + when(r).toFormat('dd/MM')); }).join('\\n') || 'Aucune'\n} }];"
       },
-      "id": "04f845bd-110e-41bb-a037-156fcdd257b1",
+      "id": "3eb9eb62-0609-4af2-8a35-346a3972a514",
       "name": "Compute Stats",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -75,7 +75,7 @@
           "appendAttribution": false
         }
       },
-      "id": "9f690ff7-9654-4ef7-9fa1-856656662701",
+      "id": "5887e36d-29c0-4b71-bb86-e8c2adbf9994",
       "name": "Send Summary",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -111,7 +111,7 @@
         },
         "options": {}
       },
-      "id": "34afc186-f113-4067-a236-1b34c7b04d5c",
+      "id": "017ccb69-6431-4995-9471-d40618de6fd1",
       "name": "Build Prompt",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -124,8 +124,9 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "WQYLdclc3Rk6jLMQ",
           "mode": "id",
-          "value": "WQYLdclc3Rk6jLMQ"
+          "cachedResultUrl": "/workflow/WQYLdclc3Rk6jLMQ"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -194,7 +195,7 @@
         672,
         0
       ],
-      "id": "469c1d81-9373-4416-8efa-0f03069b68fb",
+      "id": "00823b37-d3b4-4701-9a68-c38b9e168fe0",
       "name": "Gemini Chain"
     }
   ],
@@ -260,17 +261,18 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": true,
-    "errorWorkflow": "GnqYXG3I3elzjM6s",
-    "timezone": "Europe/Paris"
+    "timezone": "Europe/Paris",
+    "errorWorkflow": "GnqYXG3I3elzjM6s"
   },
-  "versionId": "c3a0a648-c913-4836-aab5-582a0b6639ce",
+  "versionId": "93519e4b-5632-48fe-aa2f-61e2591588d2",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "aiBuilderAssisted": true,
-    "builderVariant": "mcp",
-    "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
+    "builderVariant": "mcp"
   },
-  "nodeGroups": [],
   "id": "iG56sejgOBJDAtsR",
   "tags": []
 }

@@ -3,13 +3,13 @@
   "nodes": [
     {
       "parameters": {},
-      "id": "76c0a6f1-48cb-4bdd-9791-39571e61bdd2",
+      "id": "2750d157-ff97-4f8f-b7d2-e88bb0513eb6",
       "name": "Lancer reclassement",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
         0,
-        0
+        112
       ]
     },
     {
@@ -26,13 +26,13 @@
         },
         "options": {}
       },
-      "id": "d8181c59-068c-46f3-a8aa-0739a66c62e2",
+      "id": "14be6115-ba1b-4adb-a448-04268433b0ca",
       "name": "Get Candidatures",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
         224,
-        0
+        112
       ],
       "alwaysOutputData": true,
       "credentials": {
@@ -85,26 +85,26 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "4f9d8901-a58b-431d-8c7c-e6b6dc75c3f8",
+      "id": "7fe86ed6-e5fa-4444-847d-19905b957265",
       "name": "Classement echoue",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
       "position": [
         448,
-        0
+        112
       ]
     },
     {
       "parameters": {
         "maxItems": 10
       },
-      "id": "0183fa44-3ef2-4fb0-ac17-dce8426571c2",
+      "id": "76be1fc7-4c59-4f31-9f5f-3ad88e9f4cbe",
       "name": "Cap 10",
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
         672,
-        0
+        112
       ]
     },
     {
@@ -114,13 +114,13 @@
         "simple": false,
         "options": {}
       },
-      "id": "01dad707-2893-4415-a55d-81ea8f8ad718",
+      "id": "fa81cd19-f3dd-472b-affd-1593aeb0b751",
       "name": "Get Email",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
         896,
-        0
+        112
       ],
       "webhookId": "0d848c4d-9e05-4d2a-89d3-904e72bf62fb",
       "credentials": {
@@ -134,8 +134,9 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "nY2JN96tD8TKrA5c",
           "mode": "id",
-          "value": "nY2JN96tD8TKrA5c"
+          "cachedResultUrl": "/workflow/nY2JN96tD8TKrA5c"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -146,26 +147,76 @@
             "date": "={{ $json.date }}",
             "body": "={{ ($json.text || \"\").slice(0, 500) }}"
           },
-          "matchingColumns": []
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "emailId",
+              "displayName": "emailId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "from",
+              "displayName": "from",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
         },
         "mode": "each",
         "options": {}
       },
-      "id": "77e8c6d4-394f-4a57-8f66-5e173836e69b",
+      "id": "43b4d3de-26a8-44af-9acb-8bee8b84f0d4",
       "name": "Call email-classifier",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
         1120,
-        0
+        112
       ]
     },
     {
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "Ft7q7MCuQuppdqkK",
           "mode": "id",
-          "value": "Ft7q7MCuQuppdqkK"
+          "cachedResultUrl": "/workflow/Ft7q7MCuQuppdqkK"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -184,18 +235,139 @@
             "subject": "={{ $json.subject }}",
             "date": "={{ $json.date }}"
           },
-          "matchingColumns": []
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "entreprise",
+              "displayName": "entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "poste",
+              "displayName": "poste",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "contact_rh",
+              "displayName": "contact_rh",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "prochaine_etape",
+              "displayName": "prochaine_etape",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "langue",
+              "displayName": "langue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "confiance",
+              "displayName": "confiance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "priorite",
+              "displayName": "priorite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "review_manuel",
+              "displayName": "review_manuel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean"
+            },
+            {
+              "id": "emailId",
+              "displayName": "emailId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "from",
+              "displayName": "from",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
         },
         "mode": "each",
         "options": {}
       },
-      "id": "bbb4f404-0122-4c28-ad9e-e67cbd693b81",
+      "id": "d1427ac1-6d35-4eb0-8fac-fc737fbf88cb",
       "name": "Call update-tracker",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
         1568,
-        112
+        224
       ]
     },
     {
@@ -227,9 +399,9 @@
       "typeVersion": 2.2,
       "position": [
         1344,
-        0
+        112
       ],
-      "id": "4a0b7e28-6b7a-4a55-8c86-51907fba563a",
+      "id": "463edd1e-31a0-4b02-a215-36d2c3756b09",
       "name": "Hors scope ?"
     },
     {
@@ -281,9 +453,9 @@
       "typeVersion": 4.7,
       "position": [
         1568,
-        -112
+        0
       ],
-      "id": "9382405c-aa96-49bd-9888-9d50b57da6b5",
+      "id": "bbfd4b40-1042-438c-87a6-a2cfba473813",
       "name": "Marquer IGNORE",
       "credentials": {
         "googleSheetsOAuth2Api": {
@@ -386,13 +558,10 @@
     "binaryMode": "separate",
     "availableInMCP": true
   },
-  "versionId": "fee3c380-0389-490f-a9cc-7b488d359aa6",
+  "versionId": "c49bd5a1-7a24-43c2-8d24-f3cf15cf0268",
   "meta": {
-    "aiBuilderAssisted": true,
-    "builderVariant": "mcp",
-    "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
+    "templateCredsSetupCompleted": true
   },
-  "nodeGroups": [],
   "id": "gRZaopgnLGegs8U0",
   "tags": []
 }

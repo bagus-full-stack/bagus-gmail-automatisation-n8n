@@ -18,7 +18,7 @@
         },
         "options": {}
       },
-      "id": "8e3e5efe-fdfa-473f-9c70-35cf46ed4510",
+      "id": "88bc434b-4a09-46f7-8b58-11694919c63d",
       "name": "Gmail Trigger",
       "type": "n8n-nodes-base.gmailTrigger",
       "typeVersion": 1.4,
@@ -78,7 +78,7 @@
           "ignoreCase": true
         }
       },
-      "id": "284148e9-7e0c-473e-bb00-f1bc83eb721b",
+      "id": "62e24ed0-fa08-47ed-899d-97e3a6bfaa35",
       "name": "Recruitment Emails Only",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
@@ -91,8 +91,9 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "nY2JN96tD8TKrA5c",
           "mode": "id",
-          "value": "nY2JN96tD8TKrA5c"
+          "cachedResultUrl": "/workflow/nY2JN96tD8TKrA5c"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -150,12 +151,14 @@
               "canBeUsedToMatch": true,
               "type": "string"
             }
-          ]
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
         },
         "mode": "each",
         "options": {}
       },
-      "id": "41a69f8a-0213-49ad-aea8-7363a1d1c507",
+      "id": "b6ae1218-083d-489b-832b-b26de0d4d325",
       "name": "Call email-classifier",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
@@ -168,8 +171,9 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "Ft7q7MCuQuppdqkK",
           "mode": "id",
-          "value": "Ft7q7MCuQuppdqkK"
+          "cachedResultUrl": "/workflow/Ft7q7MCuQuppdqkK"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -312,24 +316,23 @@
         "mode": "each",
         "options": {}
       },
-      "id": "22dd93ec-db44-4be6-aaaa-762b1274fcda",
+      "id": "780a66fc-a337-4fa4-9116-7c911bffada5",
       "name": "Call update-tracker",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        912,
-        304
+        896,
+        368
       ]
     },
     {
       "parameters": {
         "conditions": {
-          "combinator": "and",
           "options": {
             "caseSensitive": false,
             "leftValue": "",
             "typeValidation": "loose",
-            "version": 2
+            "version": 4
           },
           "conditions": [
             {
@@ -341,20 +344,21 @@
                 "operation": "notRegex"
               }
             }
-          ]
+          ],
+          "combinator": "and"
         },
         "looseTypeValidation": true,
         "options": {
           "ignoreCase": true
         }
       },
-      "id": "7efe8932-a165-4471-b696-685c6dbb5978",
+      "id": "1b8dbf3c-5ac7-46a6-8480-8136d9ebcc8c",
       "name": "Not Job Alerts",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.4,
       "position": [
         912,
-        304
+        128
       ]
     }
   ],
@@ -409,16 +413,17 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": true,
     "errorWorkflow": "GnqYXG3I3elzjM6s"
   },
-  "versionId": "c9387e7f-a175-489c-929c-85ef17392768",
+  "versionId": "4f78d09c-91e6-4b4b-94f5-f38118e41a35",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "aiBuilderAssisted": true,
-    "builderVariant": "mcp",
-    "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
+    "builderVariant": "mcp"
   },
-  "nodeGroups": [],
   "id": "5z3J38Fc8t7fep1V",
   "tags": []
 }

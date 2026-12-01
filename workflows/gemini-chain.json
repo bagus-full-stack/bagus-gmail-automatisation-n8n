@@ -3,16 +3,13 @@
   "nodes": [
     {
       "parameters": {
-        "inputSource": "workflowInputs",
         "workflowInputs": {
           "values": [
             {
-              "name": "system",
-              "type": "string"
+              "name": "system"
             },
             {
-              "name": "user",
-              "type": "string"
+              "name": "user"
             },
             {
               "name": "json",
@@ -35,7 +32,7 @@
         0,
         0
       ],
-      "id": "8a2b7a93-d460-47af-a671-35cc625a84d5",
+      "id": "c0d8a2a8-f0ef-46ec-b997-edb5b5535d78",
       "name": "Appel depuis un workflow"
     },
     {
@@ -48,7 +45,7 @@
         "messages": {
           "values": [
             {
-              "content": "={{ $('Build Prompt').first().json.user }}"
+              "content": "={{ $('Appel depuis un workflow').first().json.user }}"
             }
           ]
         },
@@ -65,7 +62,7 @@
           "thinkingBudget": 0
         }
       },
-      "id": "cb8e71ad-1341-4b3d-bdb7-4704950e8bbf",
+      "id": "e63584bc-ce96-479f-b94a-3ad2c4987803",
       "name": "Gemini 3.5 Flash",
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
@@ -94,7 +91,7 @@
         "messages": {
           "values": [
             {
-              "content": "={{ $('Build Prompt').first().json.user }}"
+              "content": "={{ $('Appel depuis un workflow').first().json.user }}"
             }
           ]
         },
@@ -111,7 +108,7 @@
           "thinkingBudget": 0
         }
       },
-      "id": "6f9f5466-c6b4-4d50-a503-d2558fe5d82c",
+      "id": "7cba12e3-a296-438b-adfa-c371af6db910",
       "name": "Gemini 3.6 Flash",
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
@@ -140,7 +137,7 @@
         "messages": {
           "values": [
             {
-              "content": "={{ $('Build Prompt').first().json.user }}"
+              "content": "={{ $('Appel depuis un workflow').first().json.user }}"
             }
           ]
         },
@@ -156,7 +153,7 @@
           "temperature": "={{ $('Appel depuis un workflow').first().json.temperature }}"
         }
       },
-      "id": "e1ddf04d-c96e-4595-9ad5-c8677979cc81",
+      "id": "c32d6f36-da61-4d4e-a4e9-b35ffaefb3e7",
       "name": "Gemini 3.5 Flash Lite",
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
@@ -185,7 +182,7 @@
         "messages": {
           "values": [
             {
-              "content": "={{ $('Build Prompt').first().json.user }}"
+              "content": "={{ $('Appel depuis un workflow').first().json.user }}"
             }
           ]
         },
@@ -202,7 +199,7 @@
           "thinkingBudget": 0
         }
       },
-      "id": "2c2a03e8-27bd-48e5-969c-d0c80bd01a5d",
+      "id": "c55796c3-e4a1-4f69-9b18-7a5679ff757b",
       "name": "Gemini 3.1 Flash Lite",
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
@@ -231,7 +228,7 @@
         "messages": {
           "values": [
             {
-              "content": "={{ $('Build Prompt').first().json.user }}"
+              "content": "={{ $('Appel depuis un workflow').first().json.user }}"
             }
           ]
         },
@@ -248,7 +245,7 @@
           "thinkingBudget": 0
         }
       },
-      "id": "e75a8f0f-c782-47d9-9730-649dd29738d1",
+      "id": "25cdc4e3-55ba-46a8-91d4-4cc8ec79d566",
       "name": "Gemini 3 Flash Preview",
       "type": "@n8n/n8n-nodes-langchain.googleGemini",
       "typeVersion": 1.2,
@@ -267,6 +264,7 @@
       }
     }
   ],
+  "pinData": {},
   "connections": {
     "Appel depuis un workflow": {
       "main": [
@@ -328,8 +326,18 @@
       ]
     }
   },
+  "active": true,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": true
   },
-  "pinData": {}
+  "versionId": "8d25cf06-1c00-4507-964e-ebd5684c0c79",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "WQYLdclc3Rk6jLMQ",
+  "tags": []
 }

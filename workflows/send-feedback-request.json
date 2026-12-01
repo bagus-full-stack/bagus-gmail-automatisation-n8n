@@ -11,7 +11,7 @@
           ]
         }
       },
-      "id": "3983e63a-aa2e-4d8a-9598-86ba7512beb4",
+      "id": "951d13fd-6e73-40ed-8c16-d75a84f462eb",
       "name": "Appel depuis un workflow",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.3,
@@ -42,7 +42,7 @@
         },
         "options": {}
       },
-      "id": "494efd27-d3f6-4068-8c3c-48ee02fd0e2b",
+      "id": "833c06a0-ef6f-432b-914f-feb438dead0a",
       "name": "Get Row",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -64,7 +64,7 @@
         "simple": false,
         "options": {}
       },
-      "id": "d5607615-5ef6-4b0a-ae95-d9be7772bd2f",
+      "id": "cb37b7e1-517d-498f-b7db-887f5732e3d8",
       "name": "Get Email",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
@@ -90,7 +90,7 @@
           "sendTo": "={{ $('Get Email').item.json.from.value[0].address }}"
         }
       },
-      "id": "eaea3f96-c0a0-4601-ac6f-d7d583aacce3",
+      "id": "3cf7b9cd-7f05-46ca-a3bc-e26ba435e52a",
       "name": "Create Draft",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
@@ -114,7 +114,7 @@
           "appendAttribution": false
         }
       },
-      "id": "ab426d97-b7d1-48a9-bb16-b35dadb133ae",
+      "id": "dadbab36-b9a5-41a8-97ee-a04d41e8f6be",
       "name": "Notify Draft",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
@@ -175,7 +175,7 @@
         },
         "options": {}
       },
-      "id": "038ae784-1bfa-4333-94e1-c104d063860d",
+      "id": "e6c3c2c6-97c5-457c-a3de-a2ad01235511",
       "name": "Set Action Draft",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -210,7 +210,7 @@
         },
         "options": {}
       },
-      "id": "29900957-99a5-4ba7-bbb3-eb93af3de906",
+      "id": "3b1f4e31-424b-4f7e-9cf7-63fa77a158dd",
       "name": "Build Prompt",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -223,8 +223,9 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
+          "value": "WQYLdclc3Rk6jLMQ",
           "mode": "id",
-          "value": "WQYLdclc3Rk6jLMQ"
+          "cachedResultUrl": "/workflow/WQYLdclc3Rk6jLMQ"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -293,7 +294,7 @@
         672,
         0
       ],
-      "id": "97f5d1a7-3411-4633-9838-af21f13ac86f",
+      "id": "f909b82f-9fda-40b6-b52e-65ec298d3869",
       "name": "Gemini Chain"
     }
   ],
@@ -381,15 +382,14 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": true
   },
-  "versionId": "53c85c1b-c0d5-4494-a331-0f47c5f611fb",
+  "versionId": "3ac0bf4b-6d1d-4f37-bc0d-5a713c8d7691",
   "meta": {
-    "aiBuilderAssisted": true,
-    "builderVariant": "mcp",
-    "instanceId": "8bc5fc1d77c6e196f583ac2ba9a38c7954574a960f4cfec8b5fa7623c276eea3"
+    "templateCredsSetupCompleted": true
   },
-  "nodeGroups": [],
   "id": "S26Uckd94hk9gWXS",
   "tags": []
 }

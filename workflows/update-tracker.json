@@ -117,7 +117,7 @@
             "Contact RH": "={{ $json.contact_rh || \"\" }}",
             "Prochaine étape": "={{ $json.prochaine_etape || \"\" }}",
             "Email ID": "={{ $json.emailId }}",
-            "Action": "—",
+            "Action": "={{ $json.review_manuel ? \"À VÉRIFIER\" : \"—\" }}",
             "Confiance IA": "={{ $json.confiance }}",
             "Langue": "={{ $json.langue }}",
             "Priorité": "={{ $json.priorite }}",
